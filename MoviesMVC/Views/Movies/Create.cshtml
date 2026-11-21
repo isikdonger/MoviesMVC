@@ -44,7 +44,8 @@
         <div class="row mb-3">
             <label asp-for="ReleaseDate" class="col-2 col-form-label fw-bold"></label>
             <div class="col-10">
-                <input asp-for="ReleaseDate" class="form-control @dateTimePickerClass" type="text" />
+                <input asp-for="ReleaseDate" class="form-control @dateTimePickerClass" type="text" placeholder="MM/dd/yyyy" />
+                <div class="form-text">Format: MM/dd/yyyy (month first), e.g. 06/25/2026.</div>
                 <span asp-validation-for="ReleaseDate" class="text-danger"></span>
             </div>
         </div>

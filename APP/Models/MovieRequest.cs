@@ -17,7 +17,9 @@ namespace APP.Models
         public string Name { get; set; }
 
         // ReleaseDate is optional (DateTime? in the entity), so no Required.
+        // Date only in MM/dd/yyyy format, same as the date picker format in the views.
         [DisplayName("Release Date")]
+        [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}", ApplyFormatInEditMode = true)]
         public DateTime? ReleaseDate { get; set; }
 
         // decimal changed to decimal? to be able to use [Required], like Score in
