@@ -399,3 +399,7 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# SQLite temporary files (all data is in Db.db after the application is closed)
+*.db-shm
+*.db-wal
