@@ -4,6 +4,7 @@ using APP.Models;
 using APP.Services;
 using CORE.Authentication.Services;
 using CORE.Services;
+using CORE.Session.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
@@ -37,6 +38,14 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.SlidingExpiration = true; // extends the expiration as the user continues to use the application
     });
 
+// Session:
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30); // session data is deleted after 30 minutes of inactivity
+});
+builder.Services.AddScoped<SessionService>();
+builder.Services.AddScoped<FavoriteMovieService>();
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
@@ -69,6 +78,8 @@ app.UseRouting();
 app.UseAuthentication(); // Who are you?
 
 app.UseAuthorization(); // What can you do?
+
+app.UseSession();
 
 app.MapControllerRoute(
     name: "default",

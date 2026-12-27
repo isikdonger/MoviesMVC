@@ -90,9 +90,11 @@
                                 @* Raw HTML Helper is used since GenreNamesR contains the "<br>" tag. *@
                             </td>
 
-                            <td class="text-end w-25">
+                            <td class="text-end text-nowrap">
                                 @if (User.Identity?.IsAuthenticated == true)
                                 {
+                                    <a asp-controller="FavoriteMovies" asp-action="Add" asp-route-movieId="@item.Id">Add to Favorites</a>
+                                    @:&nbsp;|&nbsp;
                                     <a asp-action="Details" asp-route-id="@item.Id">Details</a>
                                 }
                                 @if (User.IsInRole(RoleNames.Admin))
