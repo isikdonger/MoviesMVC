@@ -1,7 +1,10 @@
+using APP.Authentication.Services;
 using APP.Domain;
 using APP.Models;
 using APP.Services;
+using CORE.Authentication.Services;
 using CORE.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +19,21 @@ builder.Services.AddScoped<IService<GenreRequest, GenreResponse>, GenreService>(
 builder.Services.AddScoped<IService<MovieRequest, MovieResponse>, MovieService>();
 builder.Services.AddScoped<IService<DirectorRequest, DirectorResponse>, DirectorService>();
 // nameof(Db) = "Db" which is the class name.
+
+// Required to reach the HttpContext in the services such as CookieAuthService.
+builder.Services.AddHttpContextAccessor();
+
+// Authentication:
+builder.Services.AddScoped<ICookieAuthService, CookieAuthService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Login"; // for users who are not authenticated
+        options.AccessDeniedPath = "/Login"; // for authenticated users without the required role
+        options.ExpireTimeSpan = TimeSpan.FromHours(1);
+        options.SlidingExpiration = true; // extends the expiration as the user continues to use the application
+    });
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -46,7 +64,9 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseAuthorization();
+app.UseAuthentication(); // Who are you?
+
+app.UseAuthorization(); // What can you do?
 
 app.MapControllerRoute(
     name: "default",
