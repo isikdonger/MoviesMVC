@@ -1,13 +1,16 @@
 #nullable disable
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using CORE.Services;
+using APP.Domain;
 using APP.Models;
 
 // Generated from Custom MVC Template.
 
 namespace MoviesMVC.Controllers
 {
+    [Authorize] // only authenticated users can execute the actions unless otherwise specified
     public class MoviesController : Controller
     {
         // Service injections:
@@ -48,6 +51,7 @@ namespace MoviesMVC.Controllers
         }
 
         // GET: Movies
+        [AllowAnonymous] // everyone can execute this action, overrides Authorize of the controller
         public IActionResult Index()
         {
             // Get collection service logic:
@@ -64,6 +68,7 @@ namespace MoviesMVC.Controllers
         }
 
         // GET: Movies/Create
+        [Authorize(Roles = RoleNames.Admin)] // only admins can execute this action
         public IActionResult Create()
         {
             SetViewData(); // set ViewData dictionary to carry extra data other than the model to the view
@@ -72,6 +77,7 @@ namespace MoviesMVC.Controllers
 
         // POST: Movies/Create
         [HttpPost, ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Admin)] // only admins can execute this action
         public IActionResult Create(MovieRequest movie)
         {
             if (ModelState.IsValid) // check data annotation validation errors in the request
@@ -90,6 +96,7 @@ namespace MoviesMVC.Controllers
         }
 
         // GET: Movies/Edit/5
+        [Authorize(Roles = RoleNames.Admin)] // only admins can execute this action
         public IActionResult Edit(int id)
         {
             // Get item to edit service logic:
@@ -100,6 +107,7 @@ namespace MoviesMVC.Controllers
 
         // POST: Movies/Edit
         [HttpPost, ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Admin)] // only admins can execute this action
         public IActionResult Edit(MovieRequest movie)
         {
             if (ModelState.IsValid) // check data annotation validation errors in the request
@@ -118,6 +126,7 @@ namespace MoviesMVC.Controllers
         }
 
         // GET: Movies/Delete/5
+        [Authorize(Roles = RoleNames.Admin)] // only admins can execute this action
         public IActionResult Delete(int id)
         {
             // Get item to delete service logic:
@@ -127,6 +136,7 @@ namespace MoviesMVC.Controllers
 
         // POST: Movies/Delete
         [HttpPost, ValidateAntiForgeryToken, ActionName("Delete")]
+        [Authorize(Roles = RoleNames.Admin)] // only admins can execute this action
         public IActionResult DeleteConfirmed(int id)
         {
             // Delete item service logic:

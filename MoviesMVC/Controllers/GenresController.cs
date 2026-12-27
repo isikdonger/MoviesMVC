@@ -1,13 +1,16 @@
 #nullable disable
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using CORE.Services;
+using APP.Domain;
 using APP.Models;
 
 // Generated from Custom MVC Template.
 
 namespace MoviesMVC.Controllers
 {
+    [Authorize(Roles = RoleNames.Admin)] // only admins can execute the actions
     public class GenresController : Controller
     {
         // Service injections:
