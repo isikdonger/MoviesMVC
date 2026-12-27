@@ -18,6 +18,8 @@ builder.Configuration.GetConnectionString(nameof(Db))));
 builder.Services.AddScoped<IService<GenreRequest, GenreResponse>, GenreService>();
 builder.Services.AddScoped<IService<MovieRequest, MovieResponse>, MovieService>();
 builder.Services.AddScoped<IService<DirectorRequest, DirectorResponse>, DirectorService>();
+builder.Services.AddScoped<IService<UserRequest, UserResponse>, UserService>();
+builder.Services.AddScoped<IService<RoleRequest, RoleResponse>, RoleService>();
 // nameof(Db) = "Db" which is the class name.
 
 // Required to reach the HttpContext in the services such as CookieAuthService.
