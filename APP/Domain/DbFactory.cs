@@ -34,6 +34,12 @@ namespace APP.Domain
             db.Directors.RemoveRange(directors);
             var movieGenres = db.MovieGenres.ToList();
             db.MovieGenres.RemoveRange(movieGenres);
+            var userRoles = db.UserRoles.ToList();
+            db.UserRoles.RemoveRange(userRoles);
+            var users = db.Users.ToList();
+            db.Users.RemoveRange(users);
+            var roles = db.Roles.ToList();
+            db.Roles.RemoveRange(roles);
             db.SaveChanges();
 
             db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " +
@@ -44,6 +50,12 @@ namespace APP.Domain
                 "SET SEQ=0 WHERE NAME='Movies'");
             db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " +
                 "SET SEQ=0 WHERE NAME='Directors'");
+            db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " +
+                "SET SEQ=0 WHERE NAME='UserRoles'");
+            db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " +
+                "SET SEQ=0 WHERE NAME='Users'");
+            db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " +
+                "SET SEQ=0 WHERE NAME='Roles'");
 
             // Insert new data:
             // Directors:
@@ -192,6 +204,36 @@ namespace APP.Domain
                 }
             });
 
+            db.SaveChanges();
+
+            // Roles:
+            var adminRole = new Role { Name = RoleNames.Admin };
+            db.Roles.Add(adminRole);
+            db.SaveChanges();
+
+            var userRole = new Role { Name = RoleNames.User };
+            db.Roles.Add(userRole);
+            db.SaveChanges();
+
+            // Users with roles:
+            db.Users.Add(new User
+            {
+                UserName = "admin",
+                Password = "admin",
+                RegistrationDate = DateTime.Now,
+                IsActive = true,
+                RoleIds = [adminRole.Id]
+            });
+            db.SaveChanges();
+
+            db.Users.Add(new User
+            {
+                UserName = "user",
+                Password = "user",
+                RegistrationDate = DateTime.Now,
+                IsActive = true,
+                RoleIds = [userRole.Id]
+            });
             db.SaveChanges();
         }
     }

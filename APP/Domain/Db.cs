@@ -17,6 +17,12 @@ namespace APP.Domain
 
         public DbSet<MovieGenre> MovieGenres { get; set; }
 
+        public DbSet<User> Users { get; set; }
+
+        public DbSet<Role> Roles { get; set; }
+
+        public DbSet<UserRole> UserRoles { get; set; }
+
         public Db(DbContextOptions options) : base(options)
         {
         }
