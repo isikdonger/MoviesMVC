@@ -1,7 +1,14 @@
-﻿@{
+﻿@inject IConfiguration configuration
+@{
     ViewData["Title"] = "Home Page";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome to Movies MVC</h1>
+    <h1 class="display-4">Welcome to @configuration["Title"]</h1>
+    @* Read from the App section of appsettings.json. *@
+    <p>
+        Version: @configuration["App:Version"]
+        <br />
+        Date: @configuration["App:Date"]
+    </p>
 </div>
